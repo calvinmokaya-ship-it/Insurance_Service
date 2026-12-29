@@ -9,5 +9,5 @@ package com.insurance_service.ENUM;
  * @author SLITMGR
  */
 public enum Role {
-    
+    ADMIN,CLAIM_MANAGER,CLAIM_OFFICER,SUPERVYSOR,FINANCE_MANAGER,DESK_OFFICER
 }

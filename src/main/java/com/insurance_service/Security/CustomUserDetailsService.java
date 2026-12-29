@@ -30,9 +30,9 @@ public class CustomUserDetailsService implements UserDetailsService {
         
         UserAuth user =userRepo.findByUserEmail(userEmail).orElseThrow(()->new RuntimeException("User not found"));
         
-        Set <Permissions>perm =RoleBasedPermissions.getRoleBasedPermission().get(user.getRole());
-        
-        return new org.springframework.core.userdetails.User(user.getUserEmail(),user.getPassword(),null);
+        Set <Permissions>perms =RoleBasedPermissions.getRoleBasedPermission().get(user.getRole());
+                
+        return new org.springframework.security.core.userdetails.User(user.getUserEmail(),user.getPassword(),null);
     }
 
     @Override

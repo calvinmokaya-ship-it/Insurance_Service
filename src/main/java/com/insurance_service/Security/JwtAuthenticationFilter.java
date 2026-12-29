@@ -32,6 +32,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     public JwtAuthenticationFilter(JwtTokenUtil jwtUtil,CustomUserDetailsService customUserDetails){
           this.jwtUtil=jwtUtil;
           this.customUserDetails=customUserDetails;
+          }
           
           
           public void doFilterInternal(HttpServletRequest request,HttpServletResponse response,FilterChain filterChain) throws IOException, ServletException{
@@ -50,7 +51,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                   
                   auth.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));  
                   
-                  SecurityContextHolder.getContext().getAuthentication(auth);                   
+                  SecurityContextHolder.getContext().setAuthentication(auth);                   
               } 
               
               String killToken=jwtUtil.extractToken(header); 
@@ -65,5 +66,5 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
           }
     }
     
-}
+
   

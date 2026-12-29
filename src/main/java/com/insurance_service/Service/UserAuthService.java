@@ -8,8 +8,9 @@ import com.insurance_service.DTO.AuthResponseDTO;
 import com.insurance_service.DTO.LoginRequestDTO;
 import com.insurance_service.DTO.RegisterRequestDTO;
 import com.insurance_service.Entity.UserAuth;
+import com.insurance_service.Repository.UserAuthRepository;
 import com.insurance_service.Security.JwtTokenUtil;
-import com.insurance_service.UserAuthRepository;
+
 import java.util.Date;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -38,7 +38,7 @@ public class JwtTokenUtil {
         Map <String, Object>claim = new HashMap<>();
         claim.put("Role",user.getRole().name());
         
-         Set<Permissions> perm =RoleBasedPermissions.getRoleBasedPermission.get(user.getRole());
+         Set<Permissions> perm =RoleBasedPermissions.getRoleBasedPermission().get(user.getRole());
          
          Date now = new Date(); 
          Date expire =new Date(now.getTime()+validtoken);
