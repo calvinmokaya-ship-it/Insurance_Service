@@ -1,0 +1,57 @@
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: starter-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: starter_db
+      POSTGRES_USER: starter_user
+      POSTGRES_PASSWORD: LocalDev_Postgres_2026!
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U starter_user -d starter_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7
+    container_name: starter-redis
+    restart: unless-stopped
+    command: redis-server --requirepass LocalDev_Redis_2026!
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "LocalDev_Redis_2026!", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: starter-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: starter_user
+      RABBITMQ_DEFAULT_PASS: LocalDev_Rabbit_2026!
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+  redis_data:
+  rabbitmq_data:
