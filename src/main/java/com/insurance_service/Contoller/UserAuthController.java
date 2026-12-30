@@ -8,6 +8,7 @@ import com.insurance_service.DTO.AuthResponseDTO;
 import com.insurance_service.DTO.LoginRequestDTO;
 import com.insurance_service.DTO.RegisterRequestDTO;
 import com.insurance_service.Service.UserAuthService;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -49,6 +50,11 @@ public class UserAuthController {
         userAuthService.resetPassword(token, newPassword);
         return ResponseEntity.ok("Password reset successfully");
     }
+    @PostMapping("/logout")
+    public ResponseEntity<String>loggedOut(HttpServletRequest request){
+        return ResponseEntity.ok(userAuthService.logout(request));
+    }
+    
     
     
 }

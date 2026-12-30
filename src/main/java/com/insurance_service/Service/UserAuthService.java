@@ -10,6 +10,8 @@ import com.insurance_service.DTO.RegisterRequestDTO;
 import com.insurance_service.Entity.UserAuth;
 import com.insurance_service.Repository.UserAuthRepository;
 import com.insurance_service.Security.JwtTokenUtil;
+import com.insurance_service.Security.KillingTokenService;
+import jakarta.servlet.http.HttpServletRequest;
 
 import java.util.Date;
 import java.util.UUID;
@@ -34,6 +36,9 @@ public class UserAuthService {
     
     @Autowired
     private EmailService emailService;
+    
+    @Autowired
+    private KillingTokenService killTokenService;
     
     public void register(RegisterRequestDTO register){
         if(userAuthRepo.findByUserEmail(register.userEmail).isPresent()){
@@ -87,6 +92,16 @@ public class UserAuthService {
         user.setResetTokenExpire(null);
         
         userAuthRepo.save(user);
+    }
+    
+    public String logout(HttpServletRequest request){
+        String header = request.getHeader("Authorization");
+        String token = jwtUtil.extractToken(header);
+        
+        if(token != null){
+            killTokenService.blockTocken(token);
+        }
+        return "Logged out successfully";
     }
 }
  
